@@ -1,0 +1,87 @@
+# Tự đóng gói TP Driver cho macOS (chip Apple) và Windows.
+# - Chạy tay: tab Actions → "Đóng gói TP Driver" → Run workflow.
+# - Tạo bản phát hành: đẩy tag dạng v1.0.1 → file cài đặt tự đăng lên trang Releases.
+# Chìa khoá Google lấy từ Secret CLIENT_SECRET_JSON (Settings → Secrets and variables → Actions),
+# không nằm trong mã nguồn.
+name: Đóng gói TP Driver
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            asset: TP-Driver-macOS.dmg
+          - os: windows-latest
+            asset: TP-Driver-Windows.zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cài thư viện
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Gắn chìa khoá Google
+        shell: bash
+        env:
+          CLIENT_SECRET_JSON: ${{ secrets.CLIENT_SECRET_JSON }}
+        run: |
+          if [ -n "$CLIENT_SECRET_JSON" ]; then
+            printf '%s' "$CLIENT_SECRET_JSON" > assets/client_secret.json
+            echo "Đã gắn chìa khoá"
+          else
+            echo "::warning::Chưa có Secret CLIENT_SECRET_JSON – người dùng sẽ phải tự chọn file khi mở app"
+          fi
+
+      - name: Kiểm thử engine
+        continue-on-error: true
+        shell: bash
+        run: python tests/test_engine.py
+
+      - name: Đóng gói macOS (.dmg)
+        if: runner.os == 'macOS'
+        run: |
+          EXTRA=()
+          [ -f assets/client_secret.json ] && EXTRA=(--add-data "assets/client_secret.json:assets")
+          pyinstaller --noconfirm --clean --windowed --name "TP Driver" --icon assets/icon.icns \
+            --add-data "assets/icon.png:assets" "${EXTRA[@]}" run.py
+          mkdir -p build/dmg
+          cp -R "dist/TP Driver.app" build/dmg/
+          ln -s /Applications build/dmg/Applications
+          hdiutil create -volname "TP Driver" -srcfolder build/dmg -ov -format UDZO "${{ matrix.asset }}"
+
+      - name: Đóng gói Windows (.zip)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $extra = @()
+          if (Test-Path assets/client_secret.json) { $extra = @("--add-data", "assets\client_secret.json;assets") }
+          pyinstaller --noconfirm --clean --windowed --name "TP Driver" --icon assets\icon.ico `
+            --add-data "assets\icon.png;assets" @extra run.py
+          Compress-Archive -Force -Path "dist\TP Driver" -DestinationPath "${{ matrix.asset }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}
+
+      - name: Đăng lên Releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.asset }}
