@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP Driver – Tải & quản lý Google Drive tốc độ cao</title>
+<meta name="description" content="TP Driver: tải thư mục Google Drive nguyên cấu trúc, không nén ZIP, không sót file; tải lên Drive và lấy link chia sẻ nhanh. Cho Windows và macOS.">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#17181b;--muted:#5f636b;--line:#e1e4ea;--acc:#2f6fe0;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--card:#1c1c20;--text:#ededef;--muted:#a1a1a8;--line:#2e2e33;--acc:#5b9dff;--on:#0b1424}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--acc)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;gap:12px;padding:20px 0}
+header img{width:44px;height:44px;border-radius:10px}
+header b{font-size:20px;letter-spacing:.04em}
+header nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
+.hero{padding:48px 0 32px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:40px;line-height:1.2;margin:0 0 16px}
+.hero p{font-size:18px;color:var(--muted);margin:0 0 24px}
+.hero img{width:100%;max-width:300px;justify-self:center;border-radius:28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.small{font-size:13px;color:var(--muted);margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:24px 0 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+h2{font-size:26px;margin:32px 0 12px}
+ol li{margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:16px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero img{max-width:180px}.grid{grid-template-columns:1fr}.hero h1{font-size:30px}header nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="logo.png" alt="Logo TP Driver">
+  <b>TP DRIVER</b>
+  <nav><a href="#tinh-nang">Tính năng</a><a href="#cai-dat">Cài đặt</a><a href="privacy.html">Quyền riêng tư</a></nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Tải &amp; quản lý Google Drive tốc độ cao</h1>
+    <p>Dán link Google Drive là tải về nguyên cấu trúc thư mục – không nén ZIP, không chia nhỏ, không sót file. Chép album lên Drive và tự có link chia sẻ để gửi khách.</p>
+    <div class="btns">
+      <a class="btn primary" id="dl-mac" href="#">⬇ Tải cho macOS (chip Apple)</a>
+      <a class="btn" id="dl-win" href="#">⬇ Tải cho Windows</a>
+    </div>
+    <p class="small">Miễn phí · Chạy trực tiếp trên máy bạn · <a id="dl-all" href="#">Tất cả phiên bản</a></p>
+  </div>
+  <img src="logo.png" alt="">
+</section>
+
+<section id="tinh-nang">
+  <h2>Tính năng</h2>
+  <div class="grid">
+    <div class="card"><h3>📁 Nguyên cấu trúc thư mục</h3><p>Tải cả thư mục và thư mục con đúng như trên Drive. Không nén ZIP, không chia thành nhiều phần.</p></div>
+    <div class="card"><h3>✅ Không sót file</h3><p>Kiểm tra kích thước và mã MD5 từng file, sai tự tải lại. File trùng tên tự đánh số “(1)”.</p></div>
+    <div class="card"><h3>🔁 Tải nối khi rớt mạng</h3><p>Tạm dừng, mất mạng hay tắt máy – mở lại là tải tiếp đúng chỗ dở.</p></div>
+    <div class="card"><h3>⚡ Đa luồng, tự chừa băng thông</h3><p>Nhiều file chạy song song, video lớn chia nhiều luồng; chừa băng thông cho việc khác không bị lag.</p></div>
+    <div class="card"><h3>⬆️ Chép lên Drive &amp; gửi link</h3><p>Tích chọn thư mục trên máy → Chép sang Drive. Xong tự copy link chia sẻ để dán gửi khách.</p></div>
+    <div class="card"><h3>🗂 Hai khung như Explorer</h3><p>Máy tính | Drive cạnh nhau, xem thumbnail ảnh, kéo thả, Ctrl+C / Ctrl+V, nhiều tài khoản.</p></div>
+  </div>
+</section>
+
+<section id="cai-dat">
+  <h2>Cài đặt</h2>
+  <p><b>macOS:</b></p>
+  <ol>
+    <li>Mở file <code>TP-Driver-macOS.dmg</code>, kéo <b>TP Driver</b> vào thư mục <b>Applications</b>.</li>
+    <li>Lần đầu mở: <b>chuột phải vào TP Driver → Mở → Mở</b> (vì app chưa đăng ký với Apple).</li>
+  </ol>
+  <p><b>Windows:</b></p>
+  <ol>
+    <li>Giải nén <code>TP-Driver-Windows.zip</code>, mở <b>TP Driver.exe</b>.</li>
+    <li>Nếu hiện “Windows protected your PC”: bấm <b>More info → Run anyway</b>.</li>
+  </ol>
+  <p><b>Đăng nhập:</b> bấm <b>Đăng nhập bằng Google</b>, chọn tài khoản Google Drive của bạn và bấm <b>Cho phép</b>. TP Driver chỉ chạy trên máy bạn và kết nối thẳng tới Google – xem <a href="privacy.html">Chính sách quyền riêng tư</a>.</p>
+</section>
+
+<footer>
+  <span>© TP Driver</span>
+  <a href="privacy.html">Chính sách quyền riêng tư</a>
+  <a href="mailto:tranphongweddinghouse@gmail.com">Liên hệ</a>
+</footer>
+</div>
+<script>
+// Kho GitHub chứa bản cài đặt (điền khi đưa lên GitHub)
+const REPO = "Tpdriver-app/TPDriver";
+const base = "https://github.com/" + REPO + "/releases";
+document.getElementById("dl-mac").href = base + "/latest/download/TP-Driver-macOS.dmg";
+document.getElementById("dl-win").href = base + "/latest/download/TP-Driver-Windows.zip";
+document.getElementById("dl-all").href = base;
+</script>
+</body>
+</html>
